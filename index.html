@@ -1,0 +1,1866 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>马修 | AI 实践与 O2O 履历</title>
+  <meta
+    name="description"
+    content="马修的个人面试网页，分为 AI 项目实践与 O2O / 即时零售履历两个模式。"
+  />
+  <style>
+    :root {
+      --max: 1380px;
+      --pad-x: clamp(28px, 6vw, 92px);
+      --radius: 24px;
+      --yellow: #ffcc00;
+      --yellow-soft: #ffe473;
+      --ink: #f6f4ec;
+      --paper: #050504;
+      --muted: #aaa89d;
+      --line: rgba(255, 255, 255, 0.13);
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", Arial, sans-serif;
+      background:
+        radial-gradient(circle at 72% 4%, rgba(255, 204, 0, 0.13), transparent 28%),
+        radial-gradient(circle at 8% 38%, rgba(111, 122, 74, 0.13), transparent 32%),
+        #050504;
+      color: var(--ink);
+      transition: background 520ms var(--ease), color 520ms var(--ease);
+      overflow-x: hidden;
+    }
+
+    body[data-mode="ai"] {
+      --ink: #17211f;
+      --paper: #f4ead9;
+      --muted: #65716d;
+      --line: rgba(28, 42, 39, 0.18);
+      --yellow: #ffc400;
+      --yellow-soft: #ffe39b;
+      background:
+        linear-gradient(rgba(23, 33, 31, 0.052) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(23, 33, 31, 0.052) 1px, transparent 1px),
+        radial-gradient(circle at 18% 18%, rgba(255, 196, 0, 0.34), transparent 28%),
+        radial-gradient(circle at 78% 12%, rgba(18, 96, 84, 0.18), transparent 34%),
+        radial-gradient(circle at 62% 78%, rgba(202, 80, 48, 0.14), transparent 36%),
+        #f4ead9;
+      background-size: 44px 44px, 44px 44px, auto, auto, auto, auto;
+      color: var(--ink);
+    }
+
+    body[data-mode="ai"]::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        repeating-linear-gradient(
+          0deg,
+          rgba(23, 33, 31, 0.034) 0,
+          rgba(23, 33, 31, 0.034) 1px,
+          transparent 1px,
+          transparent 9px
+        ),
+        linear-gradient(118deg, transparent 0 58%, rgba(255, 196, 0, 0.15) 58% 58.5%, transparent 58.5%);
+      mix-blend-mode: multiply;
+    }
+
+    body[data-mode="o2o"] {
+      --ink: #f4f6fb;
+      --paper: #080a0f;
+      --muted: #a4adba;
+      --line: rgba(255, 255, 255, 0.14);
+      background:
+        radial-gradient(circle at 14% 12%, rgba(255, 204, 0, 0.14), transparent 34%),
+        radial-gradient(circle at 86% 8%, rgba(255, 255, 255, 0.08), transparent 30%),
+        #080a0f;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    #pixel-field {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      opacity: 0.34;
+      transition: opacity 520ms var(--ease), filter 520ms var(--ease);
+    }
+
+    body[data-mode="o2o"] #pixel-field {
+      opacity: 0.72;
+      filter: drop-shadow(0 0 8px rgba(255, 204, 0, 0.18));
+    }
+
+    body[data-mode="ai"] #pixel-field {
+      opacity: 0.28;
+      filter: none;
+    }
+
+    .site-shell {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+      width: min(var(--max), calc(100% - var(--pad-x) * 2));
+      margin: 0 auto;
+      padding: 24px 0 18px;
+      backdrop-filter: blur(18px);
+    }
+
+    body[data-mode="ai"] .site-header {
+      padding-bottom: 16px;
+    }
+
+    .brand {
+      display: grid;
+      gap: 4px;
+      min-width: 150px;
+    }
+
+    .brand strong {
+      font-size: clamp(18px, 2vw, 24px);
+      letter-spacing: 0;
+    }
+
+    .brand span {
+      color: var(--muted);
+      font-size: 12px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .header-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 42px;
+      padding: 0 18px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.05);
+      white-space: nowrap;
+    }
+
+    body[data-mode="ai"] .header-link {
+      color: #17211f;
+      background: rgba(255, 248, 235, 0.74);
+      box-shadow: 5px 5px 0 rgba(23, 33, 31, 0.08);
+    }
+
+    body[data-mode="o2o"] .header-link {
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .mode-switch {
+      --switch-w: clamp(256px, 28vw, 360px);
+      --switch-h: clamp(88px, 9vw, 120px);
+      --knob: calc(var(--switch-h) * 1.16);
+      position: relative;
+      width: var(--switch-w);
+      height: var(--switch-h);
+      border: 0;
+      padding: 0;
+      border-radius: 999px;
+      background: transparent;
+      cursor: pointer;
+      outline: none;
+      filter: drop-shadow(0 30px 44px rgba(178, 150, 22, 0.23));
+    }
+
+    .mode-switch:focus-visible {
+      outline: 3px solid rgba(255, 204, 0, 0.6);
+      outline-offset: 8px;
+    }
+
+    .switch-track {
+      position: absolute;
+      inset: 16% 0 16% 18%;
+      overflow: hidden;
+      border-radius: 999px;
+      background:
+        radial-gradient(circle at 32% 50%, rgba(255, 214, 46, 0.95), rgba(255, 204, 0, 0.72) 40%, rgba(255, 236, 136, 0.56) 75%),
+        linear-gradient(90deg, #ffc800, #ffe67c);
+      box-shadow:
+        inset 0 1px 10px rgba(255, 255, 255, 0.62),
+        inset 0 -12px 28px rgba(164, 123, 0, 0.2),
+        0 0 28px rgba(255, 204, 0, 0.34),
+        0 28px 54px rgba(148, 119, 5, 0.22);
+      transition: inset 520ms var(--ease), background 520ms var(--ease);
+    }
+
+    body[data-mode="o2o"] .switch-track {
+      inset: 16% 18% 16% 0;
+      background:
+        radial-gradient(circle at 68% 50%, rgba(255, 214, 46, 0.95), rgba(255, 204, 0, 0.72) 40%, rgba(255, 236, 136, 0.56) 75%),
+        linear-gradient(90deg, #ffe67c, #ffc800);
+    }
+
+    .switch-track::before {
+      content: "";
+      position: absolute;
+      inset: 5px 8px auto;
+      height: 42%;
+      border-radius: inherit;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.72), transparent);
+      opacity: 0.72;
+      pointer-events: none;
+    }
+
+    .switch-label {
+      position: absolute;
+      top: 50%;
+      z-index: 1;
+      color: rgba(255, 255, 255, 0.92);
+      font-size: clamp(28px, 4.8vw, 54px);
+      font-weight: 300;
+      line-height: 1;
+      transform: translateY(-50%);
+      transition: opacity 420ms var(--ease), color 420ms var(--ease);
+      pointer-events: none;
+    }
+
+    .switch-label.left {
+      left: 9%;
+      opacity: 0;
+    }
+
+    .switch-label.right {
+      right: 8%;
+      opacity: 1;
+    }
+
+    body[data-mode="o2o"] .switch-label.left {
+      opacity: 1;
+    }
+
+    body[data-mode="o2o"] .switch-label.right {
+      opacity: 0;
+    }
+
+    .switch-knob {
+      position: absolute;
+      top: 50%;
+      left: 0;
+      z-index: 2;
+      display: grid;
+      place-items: center;
+      width: var(--knob);
+      height: var(--knob);
+      border-radius: 50%;
+      color: #fff;
+      font-size: clamp(30px, 5vw, 58px);
+      font-weight: 300;
+      line-height: 1;
+      transform: translate(0, -50%);
+      background:
+        radial-gradient(circle at 34% 30%, rgba(255, 255, 255, 0.96), rgba(255, 255, 255, 0.76) 34%, rgba(255, 255, 255, 0.24) 60%, rgba(255, 255, 255, 0.1)),
+        linear-gradient(145deg, rgba(255, 255, 255, 0.84), rgba(255, 255, 255, 0.16));
+      border: 1px solid rgba(255, 255, 255, 0.72);
+      box-shadow:
+        inset 16px 18px 26px rgba(255, 255, 255, 0.86),
+        inset -18px -18px 34px rgba(255, 205, 0, 0.2),
+        0 16px 38px rgba(71, 70, 58, 0.18),
+        0 0 0 1px rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(18px) saturate(150%);
+      transition: left 520ms var(--ease), transform 520ms var(--ease), box-shadow 520ms var(--ease);
+    }
+
+    body[data-mode="o2o"] .switch-knob {
+      left: calc(100% - var(--knob));
+      box-shadow:
+        inset 16px 18px 26px rgba(255, 255, 255, 0.78),
+        inset -18px -18px 34px rgba(255, 205, 0, 0.22),
+        0 16px 44px rgba(0, 0, 0, 0.36),
+        0 0 0 1px rgba(255, 255, 255, 0.2);
+    }
+
+    .switch-knob::before,
+    .switch-knob::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .switch-knob::before {
+      inset: 11%;
+      border: 1px solid rgba(255, 204, 0, 0.34);
+      box-shadow: inset 0 0 18px rgba(255, 204, 0, 0.18);
+    }
+
+    .switch-knob::after {
+      top: 15%;
+      left: 20%;
+      width: 46%;
+      height: 24%;
+      background: rgba(255, 255, 255, 0.76);
+      filter: blur(7px);
+      transform: rotate(-18deg);
+      opacity: 0.92;
+    }
+
+    .page-main {
+      width: min(var(--max), calc(100% - var(--pad-x) * 2));
+      margin: 0 auto;
+      padding: 20px 0 96px;
+    }
+
+    .mode-panel {
+      animation: panelIn 620ms var(--ease) both;
+    }
+
+    body[data-mode="ai"] [data-panel="o2o"],
+    body[data-mode="o2o"] [data-panel="ai"] {
+      display: none;
+    }
+
+    @keyframes panelIn {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 0.92fr) minmax(340px, 0.5fr);
+      align-items: center;
+      gap: clamp(48px, 7vw, 112px);
+      min-height: calc(100vh - 170px);
+      padding: 34px 0 96px;
+    }
+
+    .mode-panel[data-panel="ai"] .hero {
+      position: relative;
+      grid-template-columns: minmax(0, 0.86fr) minmax(360px, 0.5fr);
+      align-items: center;
+      min-height: auto;
+      padding: clamp(16px, 3vw, 34px) 0 clamp(56px, 6vw, 78px);
+    }
+
+    .mode-panel[data-panel="ai"] .hero::before {
+      content: "";
+      position: absolute;
+      left: -34px;
+      bottom: 48px;
+      width: clamp(150px, 18vw, 260px);
+      height: clamp(90px, 10vw, 132px);
+      border: 1px solid rgba(18, 96, 84, 0.28);
+      background:
+        linear-gradient(90deg, rgba(18, 96, 84, 0.18) 1px, transparent 1px),
+        linear-gradient(rgba(18, 96, 84, 0.18) 1px, transparent 1px);
+      background-size: 18px 18px;
+      transform: skewX(-10deg);
+      opacity: 0.6;
+      pointer-events: none;
+    }
+
+    .mode-panel[data-panel="ai"] .hero-card {
+      justify-self: end;
+      width: min(100%, 470px);
+    }
+
+    .mode-panel[data-panel="o2o"] .hero {
+      grid-template-columns: minmax(0, 1fr) minmax(190px, 0.28fr);
+      align-items: center;
+    }
+
+    .mode-panel[data-panel="o2o"] h1 {
+      font-size: clamp(52px, 7.4vw, 98px);
+      line-height: 0.98;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      background: var(--yellow);
+      box-shadow: 0 0 20px rgba(255, 204, 0, 0.56);
+    }
+
+    body[data-mode="ai"] .eyebrow {
+      color: #126054;
+      letter-spacing: 0.2em;
+    }
+
+    body[data-mode="ai"] .eyebrow::before {
+      border-radius: 0;
+      background: #c94f31;
+      box-shadow: 9px 0 0 #ffc400, 18px 0 0 #126054;
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin: 0;
+    }
+
+    h1 {
+      max-width: 930px;
+      margin-top: 24px;
+      font-size: clamp(58px, 8.8vw, 118px);
+      line-height: 0.9;
+      letter-spacing: 0;
+      font-weight: 650;
+    }
+
+    h1 .line {
+      display: block;
+      white-space: nowrap;
+    }
+
+    body[data-mode="ai"] h1 {
+      color: #17211f;
+      font-size: clamp(52px, 8vw, 98px);
+      text-shadow: 10px 10px 0 rgba(255, 196, 0, 0.2);
+    }
+
+    body[data-mode="ai"] h1 .line:nth-child(2) {
+      color: transparent;
+      -webkit-text-stroke: 1.4px rgba(23, 33, 31, 0.92);
+      text-shadow: none;
+    }
+
+    .hero-copy {
+      max-width: 760px;
+      margin-top: 30px;
+      color: var(--muted);
+      font-size: clamp(18px, 2vw, 24px);
+      line-height: 1.7;
+    }
+
+    body[data-mode="ai"] .hero-copy {
+      max-width: 680px;
+      color: #4d5b56;
+      font-size: clamp(17px, 1.65vw, 21px);
+      line-height: 1.62;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-top: 32px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 50px;
+      padding: 0 22px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--ink);
+      background: rgba(255, 255, 255, 0.06);
+      transition: transform 240ms var(--ease), border-color 240ms var(--ease), background 240ms var(--ease);
+      white-space: nowrap;
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+      border-color: rgba(255, 204, 0, 0.62);
+    }
+
+    .button.primary {
+      border-color: rgba(255, 204, 0, 0.85);
+      background: var(--yellow);
+      color: #11131a;
+      box-shadow: 0 16px 36px rgba(255, 204, 0, 0.24);
+    }
+
+    body[data-mode="ai"] .button {
+      border-color: rgba(23, 33, 31, 0.24);
+      color: #17211f;
+      background: rgba(255, 249, 237, 0.78);
+      box-shadow: 6px 6px 0 rgba(23, 33, 31, 0.08);
+    }
+
+    body[data-mode="ai"] .button.primary {
+      border-color: rgba(23, 33, 31, 0.46);
+      background: #ffc400;
+      box-shadow:
+        8px 8px 0 rgba(23, 33, 31, 0.12),
+        0 18px 42px rgba(255, 196, 0, 0.22);
+    }
+
+    body[data-mode="o2o"] .button {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--ink);
+    }
+
+    .hero-card {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.055);
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.32);
+      backdrop-filter: blur(20px);
+    }
+
+    body[data-mode="o2o"] .hero-card {
+      background: rgba(255, 255, 255, 0.055);
+      box-shadow: 0 30px 100px rgba(0, 0, 0, 0.35);
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.46), transparent 42%),
+        radial-gradient(circle at 85% 20%, rgba(255, 204, 0, 0.2), transparent 34%);
+      pointer-events: none;
+    }
+
+    body[data-mode="ai"] .hero-card {
+      border-color: rgba(23, 33, 31, 0.22);
+      border-radius: 20px;
+      background:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.76), rgba(255, 249, 237, 0.64)),
+        #fff4df;
+      box-shadow:
+        16px 16px 0 rgba(23, 33, 31, 0.1),
+        0 34px 80px rgba(67, 47, 18, 0.12);
+      backdrop-filter: none;
+    }
+
+    body[data-mode="ai"] .hero-card::before {
+      background:
+        linear-gradient(90deg, rgba(23, 33, 31, 0.08) 1px, transparent 1px),
+        linear-gradient(rgba(23, 33, 31, 0.08) 1px, transparent 1px);
+      background-size: 18px 18px;
+      opacity: 0.42;
+    }
+
+    .hero-card .card h2 {
+      font-size: clamp(30px, 4vw, 48px);
+      line-height: 1.04;
+    }
+
+    .archive-visual {
+      display: grid;
+      gap: 18px;
+      padding: 18px;
+    }
+
+    body[data-mode="ai"] .archive-visual {
+      gap: 20px;
+      padding: 20px;
+    }
+
+    body[data-mode="ai"] .archive-visual::after {
+      content: "AI-OS 2026";
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      z-index: 2;
+      min-height: 28px;
+      padding: 6px 10px 0;
+      border: 1px solid rgba(23, 33, 31, 0.32);
+      color: #17211f;
+      background: rgba(255, 196, 0, 0.86);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+    }
+
+    .archive-visual img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border-radius: 18px;
+      filter: saturate(0.84) contrast(1.06) brightness(0.86);
+    }
+
+    body[data-mode="ai"] .archive-visual img {
+      position: relative;
+      z-index: 1;
+      border: 1px solid rgba(23, 33, 31, 0.18);
+      border-radius: 14px;
+      filter: saturate(1) contrast(1.04) brightness(1.02);
+      box-shadow: 0 18px 34px rgba(23, 33, 31, 0.12);
+    }
+
+    .archive-caption {
+      display: grid;
+      gap: 10px;
+      padding: 8px 4px 2px;
+    }
+
+    body[data-mode="ai"] .archive-caption {
+      position: relative;
+      z-index: 1;
+      padding: 10px 4px 4px;
+    }
+
+    .archive-caption h2 {
+      font-size: clamp(28px, 3.4vw, 42px);
+      line-height: 1.05;
+    }
+
+    .archive-caption p {
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .portrait-wrap {
+      position: relative;
+      aspect-ratio: 4 / 5;
+      min-height: 178px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.05);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.28);
+    }
+
+    .portrait-card {
+      width: min(100%, 210px);
+      justify-self: end;
+      margin-right: clamp(0px, 4vw, 58px);
+    }
+
+    .portrait-wrap img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: saturate(0.92) contrast(1.03);
+    }
+
+    .portrait-label {
+      position: static;
+      display: grid;
+      gap: 5px;
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      color: var(--ink);
+      background: rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(18px);
+    }
+
+    .portrait-label strong {
+      font-size: 18px;
+    }
+
+    .portrait-label span {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .resume-identity {
+      display: grid;
+      gap: 18px;
+      justify-self: end;
+      width: min(100%, 240px);
+      margin-right: clamp(0px, 4vw, 52px);
+    }
+
+    .resume-identity .portrait-wrap {
+      width: 210px;
+      justify-self: end;
+    }
+
+    .resume-identity .portrait-label {
+      width: 240px;
+      justify-self: end;
+    }
+
+    .section {
+      padding: 96px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    body[data-mode="ai"] .section {
+      border-top-color: rgba(23, 33, 31, 0.17);
+    }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: minmax(0, 0.92fr) minmax(280px, 0.62fr);
+      gap: clamp(32px, 5vw, 72px);
+      align-items: end;
+      margin-bottom: 36px;
+    }
+
+    .section-head .section-intro {
+      align-self: start;
+      margin-top: 26px;
+    }
+
+    h2 {
+      margin-top: 16px;
+      font-size: clamp(34px, 5vw, 68px);
+      line-height: 1.02;
+      letter-spacing: 0;
+      font-weight: 650;
+    }
+
+    .section-intro {
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1.8;
+    }
+
+    body[data-mode="ai"] h2 {
+      color: #17211f;
+    }
+
+    .grid {
+      display: grid;
+      gap: 28px;
+    }
+
+    .grid.two {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .grid.three {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .card,
+    .work-card,
+    .metric,
+    .timeline-item {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.055);
+      backdrop-filter: blur(18px);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.22);
+    }
+
+    body[data-mode="ai"] .card,
+    body[data-mode="ai"] .work-card,
+    body[data-mode="ai"] .metric,
+    body[data-mode="ai"] .timeline-item {
+      border-color: rgba(23, 33, 31, 0.2);
+      border-radius: 18px;
+      background:
+        linear-gradient(180deg, rgba(255, 250, 240, 0.88), rgba(247, 235, 213, 0.74)),
+        #fff4df;
+      box-shadow:
+        10px 10px 0 rgba(23, 33, 31, 0.08),
+        0 24px 48px rgba(78, 56, 24, 0.1);
+      backdrop-filter: none;
+    }
+
+    body[data-mode="o2o"] .card,
+    body[data-mode="o2o"] .work-card,
+    body[data-mode="o2o"] .metric,
+    body[data-mode="o2o"] .timeline-item {
+      background: rgba(255, 255, 255, 0.055);
+      box-shadow: 0 26px 70px rgba(0, 0, 0, 0.28);
+    }
+
+    .card {
+      padding: clamp(26px, 3vw, 38px);
+    }
+
+    .card h3,
+    .work-card h3,
+    .timeline-item h3 {
+      font-size: 22px;
+      line-height: 1.3;
+    }
+
+    .card p,
+    .work-card p,
+    .timeline-item p,
+    .card li {
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.78;
+    }
+
+    body[data-mode="ai"] .card p,
+    body[data-mode="ai"] .work-card p,
+    body[data-mode="ai"] .card li {
+      color: #5f6d68;
+    }
+
+    .card ul {
+      display: grid;
+      gap: 10px;
+      margin: 18px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .card li {
+      position: relative;
+      padding-left: 18px;
+    }
+
+    .card li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.72em;
+      width: 7px;
+      height: 7px;
+      border-radius: 2px;
+      background: var(--yellow);
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 22px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      min-height: 32px;
+      padding: 0 12px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.05);
+      font-size: 13px;
+    }
+
+    body[data-mode="ai"] .tag {
+      border-color: rgba(23, 33, 31, 0.2);
+      color: #31423e;
+      background: rgba(255, 248, 235, 0.74);
+    }
+
+    body[data-mode="o2o"] .tag {
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .source-links {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .source-links a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 34px;
+      padding: 0 12px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--ink);
+      background: rgba(255, 255, 255, 0.06);
+      font-size: 13px;
+      font-weight: 700;
+      transition: transform 220ms var(--ease), border-color 220ms var(--ease);
+    }
+
+    .source-links a:hover {
+      transform: translateY(-2px);
+      border-color: rgba(255, 204, 0, 0.7);
+    }
+
+    body[data-mode="ai"] .source-links a {
+      border-color: rgba(23, 33, 31, 0.24);
+      color: #17211f;
+      background: rgba(255, 248, 235, 0.78);
+      box-shadow: 4px 4px 0 rgba(23, 33, 31, 0.08);
+    }
+
+    .work-card {
+      position: relative;
+      display: grid;
+      min-height: 292px;
+      padding: 30px;
+      overflow: hidden;
+      transition: transform 260ms var(--ease), border-color 260ms var(--ease);
+    }
+
+    .work-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(255, 204, 0, 0.68);
+    }
+
+    body[data-mode="ai"] .work-card:hover {
+      border-color: rgba(201, 79, 49, 0.48);
+      box-shadow:
+        12px 12px 0 rgba(255, 196, 0, 0.34),
+        0 28px 56px rgba(78, 56, 24, 0.14);
+    }
+
+    .work-card::after {
+      content: "";
+      position: absolute;
+      right: -72px;
+      bottom: -78px;
+      width: 190px;
+      height: 190px;
+      border-radius: 50%;
+      background: rgba(255, 204, 0, 0.13);
+      filter: blur(2px);
+    }
+
+    body[data-mode="ai"] .work-card::after {
+      right: 22px;
+      bottom: 22px;
+      width: 76px;
+      height: 76px;
+      border-radius: 0;
+      background:
+        linear-gradient(90deg, #17211f 0 12px, transparent 12px 19px, #ffc400 19px 31px, transparent 31px 38px, #126054 38px 50px, transparent 50px),
+        linear-gradient(#c94f31 0 12px, transparent 12px 19px, #17211f 19px 31px, transparent 31px 38px, #ffc400 38px 50px, transparent 50px);
+      opacity: 0.16;
+      filter: none;
+    }
+
+    .work-card .work-top,
+    .work-card .work-bottom {
+      position: relative;
+      z-index: 1;
+    }
+
+    .work-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      align-items: flex-start;
+    }
+
+    .work-type {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    body[data-mode="ai"] .work-type {
+      color: #126054;
+    }
+
+    .work-index {
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      color: #11131a;
+      background: var(--yellow);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    body[data-mode="ai"] .work-index {
+      border-color: rgba(23, 33, 31, 0.42);
+      border-radius: 0;
+      color: #17211f;
+      background: #ffc400;
+      box-shadow: 4px 4px 0 rgba(23, 33, 31, 0.12);
+    }
+
+    .work-card h3 {
+      margin-top: 32px;
+      max-width: 340px;
+    }
+
+    .work-card p {
+      margin-top: 16px;
+      max-width: 520px;
+    }
+
+    .work-bottom {
+      align-self: end;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      margin-top: 28px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .work-link {
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    body[data-mode="ai"] .work-bottom {
+      color: #6a746f;
+    }
+
+    body[data-mode="ai"] .work-link {
+      color: #c94f31;
+    }
+
+    .grid.three.project-mosaic {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      align-items: stretch;
+      grid-auto-flow: dense;
+    }
+
+    .project-mosaic .work-card {
+      grid-column: span 4;
+    }
+
+    .project-mosaic .work-card:nth-child(1) {
+      grid-column: span 7;
+      min-height: 360px;
+    }
+
+    .project-mosaic .work-card:nth-child(2) {
+      grid-column: span 5;
+      min-height: 360px;
+    }
+
+    .media-card {
+      padding: 18px;
+    }
+
+    .media-card .media-frame {
+      position: relative;
+      z-index: 1;
+      overflow: hidden;
+      border-radius: 18px;
+      margin-bottom: 22px;
+    }
+
+    body[data-mode="ai"] .media-card .media-frame {
+      border: 1px solid rgba(23, 33, 31, 0.18);
+      border-radius: 14px;
+      box-shadow: 0 18px 32px rgba(23, 33, 31, 0.12);
+    }
+
+    .media-card .media-frame img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      filter: saturate(0.82) contrast(1.08) brightness(0.86);
+      transition: transform 420ms var(--ease);
+    }
+
+    body[data-mode="ai"] .media-card .media-frame img {
+      filter: saturate(1) contrast(1.02) brightness(1.03);
+    }
+
+    body[data-mode="ai"] .project-mosaic .work-card:nth-child(1) {
+      background:
+        linear-gradient(180deg, rgba(255, 250, 240, 0.9), rgba(247, 235, 213, 0.78)),
+        #fff4df;
+    }
+
+    body[data-mode="ai"] .project-mosaic .work-card:nth-child(2) {
+      background:
+        linear-gradient(135deg, rgba(255, 196, 0, 0.26), transparent 48%),
+        linear-gradient(180deg, rgba(255, 250, 240, 0.92), rgba(247, 235, 213, 0.78)),
+        #fff4df;
+    }
+
+    body[data-mode="ai"] .project-mosaic .work-card:nth-child(7) {
+      background:
+        linear-gradient(135deg, rgba(18, 96, 84, 0.16), transparent 52%),
+        linear-gradient(180deg, rgba(255, 250, 240, 0.9), rgba(247, 235, 213, 0.76)),
+        #fff4df;
+    }
+
+    .media-card:hover .media-frame img {
+      transform: scale(1.04);
+    }
+
+    .project-mosaic .work-card:nth-child(3) {
+      grid-column: span 4;
+      min-height: 270px;
+    }
+
+    .project-mosaic .work-card:nth-child(4) {
+      grid-column: span 4;
+      min-height: 270px;
+    }
+
+    .project-mosaic .work-card:nth-child(5) {
+      grid-column: span 4;
+      min-height: 270px;
+    }
+
+    .project-mosaic .work-card:nth-child(6) {
+      grid-column: span 5;
+      min-height: 300px;
+    }
+
+    .project-mosaic .work-card:nth-child(7) {
+      grid-column: span 7;
+      min-height: 300px;
+    }
+
+    .project-mosaic .work-card:nth-child(8) {
+      grid-column: span 4;
+      min-height: 270px;
+    }
+
+    .project-mosaic .work-card:nth-child(9) {
+      grid-column: span 4;
+      min-height: 270px;
+    }
+
+    .project-mosaic .work-card:nth-child(10) {
+      grid-column: span 4;
+      min-height: 270px;
+    }
+
+    .metric-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .metric {
+      padding: 28px;
+    }
+
+    .metric strong {
+      display: block;
+      color: var(--yellow);
+      font-size: clamp(34px, 4.2vw, 58px);
+      line-height: 1;
+    }
+
+    .metric span {
+      display: block;
+      margin-top: 12px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 22px;
+    }
+
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 230px minmax(0, 1fr);
+      gap: 34px;
+      padding: 30px;
+    }
+
+    .time {
+      color: var(--yellow);
+      font-weight: 700;
+      line-height: 1.5;
+    }
+
+    .timeline-item h3 {
+      margin-bottom: 10px;
+    }
+
+    .timeline-item ul {
+      display: grid;
+      gap: 9px;
+      margin: 14px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .timeline-item li {
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .split {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(320px, 0.55fr);
+      gap: clamp(36px, 5vw, 72px);
+      align-items: stretch;
+    }
+
+    .contact-panel {
+      display: grid;
+      gap: 24px;
+      padding: clamp(32px, 4vw, 54px);
+      border: 1px solid var(--line);
+      border-radius: calc(var(--radius) + 8px);
+      background: rgba(255, 255, 255, 0.48);
+      backdrop-filter: blur(20px);
+    }
+
+    body[data-mode="o2o"] .contact-panel {
+      background: rgba(255, 255, 255, 0.055);
+    }
+
+    .contact-panel p {
+      color: var(--muted);
+      font-size: 18px;
+      line-height: 1.8;
+    }
+
+    .footer {
+      width: min(var(--max), calc(100% - var(--pad-x) * 2));
+      margin: 0 auto;
+      padding: 34px 0 46px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    @media (max-width: 980px) {
+      .site-header {
+        align-items: flex-start;
+        flex-wrap: wrap;
+      }
+
+      .header-link {
+        display: none;
+      }
+
+      .page-main {
+        padding-top: 24px;
+      }
+
+      .hero,
+      .section-head,
+      .split,
+      .grid.two,
+      .grid.three {
+        grid-template-columns: 1fr;
+      }
+
+      .mode-panel[data-panel="ai"] .hero,
+      .mode-panel[data-panel="o2o"] .hero,
+      .grid.three.project-mosaic {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        min-height: auto;
+      }
+
+      .mode-panel[data-panel="ai"] .hero > div:first-child,
+      .mode-panel[data-panel="ai"] .hero-card,
+      .portrait-card,
+      .project-mosaic .work-card {
+        transform: none;
+      }
+
+      .mode-panel[data-panel="ai"] .hero-card,
+      .portrait-card {
+        justify-self: start;
+      }
+
+      .portrait-card {
+        margin-right: 0;
+      }
+
+      .project-mosaic .work-card,
+      .project-mosaic .work-card:nth-child(n) {
+        grid-column: auto;
+      }
+
+      .metric-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .timeline-item {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      :root {
+        --pad-x: 22px;
+      }
+
+      .site-header {
+        padding-top: 18px;
+      }
+
+      .mode-switch {
+        --switch-w: min(100%, 284px);
+        --switch-h: 92px;
+        margin-top: 8px;
+      }
+
+      .brand {
+        min-width: 0;
+      }
+
+      h1 {
+        font-size: clamp(46px, 17vw, 78px);
+      }
+
+      .hero-copy {
+        font-size: 17px;
+      }
+
+      .section {
+        padding: 58px 0;
+      }
+
+      .metric-strip {
+        grid-template-columns: 1fr;
+      }
+
+      .work-card {
+        min-height: 260px;
+        padding: 24px;
+      }
+    }
+  </style>
+</head>
+<body data-mode="ai">
+  <canvas id="pixel-field" aria-hidden="true"></canvas>
+
+  <div class="site-shell">
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="回到顶部">
+        <strong>马修</strong>
+        <span>AI / O2O</span>
+      </a>
+
+      <button class="mode-switch" type="button" data-mode-toggle aria-label="切换 AI 与 O2O 页面" aria-pressed="false">
+        <span class="switch-track" aria-hidden="true"></span>
+        <span class="switch-label left" aria-hidden="true">AI</span>
+        <span class="switch-label right" aria-hidden="true">O2O</span>
+        <span class="switch-knob" data-mode-label>AI</span>
+      </button>
+
+      <a class="header-link" href="#contact">15221434957</a>
+    </header>
+
+    <main id="top" class="page-main">
+      <section class="mode-panel" data-panel="ai" aria-label="AI 项目与经历">
+        <div class="hero">
+          <div>
+            <div class="eyebrow">AI practice</div>
+            <h1><span class="line">AI 应用实践</span><span class="line">项目展示</span></h1>
+            <p class="hero-copy">
+              围绕网页搭建、自动化工作流、个人知识库、本地 AI 工具和 AI 学习路线，我把近期做过和正在学习的内容单独整理出来，方便面试时快速查看。
+            </p>
+            <div class="hero-actions">
+              <a class="button primary" href="#ai-projects">查看项目</a>
+              <a class="button" href="assets/desensitized-showcase.pptx">下载脱敏 PPT</a>
+            </div>
+          </div>
+
+          <aside class="hero-card archive-visual">
+            <img src="assets/qinghe-preview.png" alt="青合文化展示网站预览" />
+            <div class="archive-caption">
+              <div class="eyebrow">archive</div>
+              <h2>网页、PPT、自动化和知识库</h2>
+              <p>可打开的作品放链接，本地部署和学习中项目用清晰说明展示。</p>
+              <div class="tag-row">
+                <span class="tag">HTML / CSS / JS</span>
+                <span class="tag">小红书工作流</span>
+                <span class="tag">个人 Wiki</span>
+                <span class="tag">RAG / 微调</span>
+              </div>
+            </div>
+          </aside>
+        </div>
+
+        <section id="ai-projects" class="section">
+          <div class="section-head">
+            <div>
+              <div class="eyebrow">AI projects</div>
+              <h2>AI 项目、作品和学习进度</h2>
+            </div>
+            <p class="section-intro">
+              网页和 PPT 提供可打开链接；本地部署、自动化和学习内容按项目说明展示。
+            </p>
+          </div>
+
+          <div class="grid three project-mosaic">
+            <a class="work-card media-card" href="works/qinghe/index.html" target="_blank" rel="noreferrer">
+              <div class="media-frame">
+                <img src="assets/qinghe-preview.png" alt="青合文化展示网站预览" />
+              </div>
+              <div class="work-top">
+                <span class="work-type">Website</span>
+                <span class="work-index">01</span>
+              </div>
+              <div>
+                <h3>青合文化展示网站</h3>
+                <p>静态网站 MVP，包含首页、业务板块、案例区域和联系入口，用于展示文化内容企划制作方向。</p>
+              </div>
+              <div class="work-bottom">
+                <span>HTML / CSS / 粒子效果</span>
+                <span class="work-link">打开</span>
+              </div>
+            </a>
+
+            <a class="work-card" href="assets/desensitized-showcase.pptx">
+              <div class="work-top">
+                <span class="work-type">PPT</span>
+                <span class="work-index">02</span>
+              </div>
+              <div>
+                <h3>外部项目 PPT 脱敏样稿</h3>
+                <p>从已做过的商务 PPT 派生，保留页面结构、商业逻辑和版式，替换项目名、平台、预算、收益和来源细节。</p>
+              </div>
+              <div class="work-bottom">
+                <span>PPTX / 可下载</span>
+                <span class="work-link">下载</span>
+              </div>
+            </a>
+
+            <article class="work-card">
+              <div class="work-top">
+                <span class="work-type">Portfolio</span>
+                <span class="work-index">03</span>
+              </div>
+              <div>
+                <h3>当前个人面试网站</h3>
+                <p>把个人履历和 AI 项目拆成两个模式，通过主开关切换展示，减少信息堆叠。</p>
+              </div>
+              <div class="work-bottom">
+                <span>本页 / 双模式切换</span>
+                <span class="work-link">已展示</span>
+              </div>
+            </article>
+
+            <article class="work-card">
+              <div class="work-top">
+                <span class="work-type">Automation</span>
+                <span class="work-index">04</span>
+              </div>
+              <div>
+                <h3>小红书自动化工作流</h3>
+                <p>围绕小红书内容，从材料生成、文案撰写到发布动作，整理自动化工作流。</p>
+              </div>
+              <div class="work-bottom">
+                <span>素材 / 撰写 / 发布</span>
+                <span class="work-link">工作流</span>
+              </div>
+            </article>
+
+            <article class="work-card">
+              <div class="work-top">
+                <span class="work-type">Knowledge</span>
+                <span class="work-index">05</span>
+              </div>
+              <div>
+                <h3>个人 Wiki 与建脑网</h3>
+                <p>搭建 Obsidian 个人 Wiki，用来沉淀项目记录、AI 学习笔记、资料索引和可复用工作流；同时在学习建脑网的知识组织方式。</p>
+              </div>
+              <div class="work-bottom">
+                <span>Obsidian / 知识组织</span>
+                <span class="work-link">持续更新</span>
+              </div>
+            </article>
+
+            <article class="work-card">
+              <div class="work-top">
+                <span class="work-type">Desktop</span>
+                <span class="work-index">06</span>
+              </div>
+              <div>
+                <h3>桌面宠物项目</h3>
+                <p>做过桌面宠物方向的项目，涉及角色素材、动作状态、桌面交互和本地运行体验。</p>
+              </div>
+              <div class="work-bottom">
+                <span>角色素材 / 交互</span>
+                <span class="work-link">本地项目</span>
+              </div>
+            </article>
+
+            <article class="work-card">
+              <div class="work-top">
+                <span class="work-type">Deploy</span>
+                <span class="work-index">07</span>
+              </div>
+              <div>
+                <h3>OpenClaw / Hermes 本地部署</h3>
+                <p>自己部署过 OpenClaw 和 Hermes，接触本地工具运行、环境配置和模型/服务调试。</p>
+              </div>
+              <div class="work-bottom">
+                <span>本地部署 / 调试</span>
+                <span class="work-link">实践项目</span>
+              </div>
+            </article>
+
+            <article class="work-card">
+              <div class="work-top">
+                <span class="work-type">GitHub</span>
+                <span class="work-index">08</span>
+              </div>
+              <div>
+                <h3>GitHub 项目整理与发布</h3>
+                <p>参与整理过 GitHub 项目说明、版本发布和可下载资产，包括 Codex Desktop Proxy Launcher、青合文化网站，以及 Hermes/OpenClaw 安装器相关项目。</p>
+                <div class="source-links" aria-label="GitHub 项目链接">
+                  <a href="https://github.com/catmanmx/codex-desktop-proxy-launcher" target="_blank" rel="noreferrer">Proxy Launcher</a>
+                  <a href="https://github.com/catmanmx/qinghewenhua" target="_blank" rel="noreferrer">青合文化仓库</a>
+                  <a href="https://github.com/catmanmx" target="_blank" rel="noreferrer">GitHub 主页</a>
+                </div>
+              </div>
+              <div class="work-bottom">
+                <span>README / Release / 公开仓库</span>
+                <span class="work-link">可打开</span>
+              </div>
+            </article>
+
+            <article class="work-card">
+              <div class="work-top">
+                <span class="work-type">Learning</span>
+                <span class="work-index">09</span>
+              </div>
+              <div>
+                <h3>RAG、大模型微调、n8n</h3>
+                <p>正在学习 RAG、模型微调和 n8n 自动化，把知识库、模型能力和流程编排结合起来。</p>
+              </div>
+              <div class="work-bottom">
+                <span>学习中 / 实践中</span>
+                <span class="work-link">能力建设</span>
+              </div>
+            </article>
+
+            <a class="work-card" href="https://www.bilibili.com/video/BV17nsPzQE71/?spm_id_from=333.1391.0.0&amp;p=10" target="_blank" rel="noreferrer">
+              <div class="work-top">
+                <span class="work-type">Course</span>
+                <span class="work-index">10</span>
+              </div>
+              <div>
+                <h3>吴恩达 AI 课程学习</h3>
+                <p>正在学习吴恩达 AI 课程，补充提示词、AI 应用开发和大模型相关基础。</p>
+              </div>
+              <div class="work-bottom">
+                <span>Bilibili / 课程学习</span>
+                <span class="work-link">打开</span>
+              </div>
+            </a>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="section-head">
+            <div>
+              <div class="eyebrow">what I practiced</div>
+              <h2>学习和实践覆盖的方向</h2>
+            </div>
+            <p class="section-intro">
+              这部分放技能方向和学习中的技术，和上面的项目说明互相对应。
+            </p>
+          </div>
+
+          <div class="grid three">
+            <div class="card">
+              <h3>网页与展示材料</h3>
+              <ul>
+                <li>参考网站拆解、页面结构规划、静态网页落地。</li>
+                <li>使用 HTML、CSS、JavaScript 做交互、动效和响应式适配。</li>
+                <li>把作品放到相对目录，便于后续公网部署。</li>
+              </ul>
+            </div>
+            <div class="card">
+              <h3>内容与运营工作流</h3>
+              <ul>
+                <li>小红书从材料生成、文案撰写到发布动作的自动化流程。</li>
+                <li>短视频脚本、图片、配音和页面展示的内容生产经验。</li>
+                <li>把展示内容整理成网页和 PPT 两种面试材料。</li>
+              </ul>
+            </div>
+            <div class="card">
+              <h3>知识库与模型能力</h3>
+              <ul>
+                <li>Obsidian 个人 Wiki 搭建，沉淀项目记录、AI 学习、资料索引和工作流笔记。</li>
+                <li>学习 RAG、大模型微调和 n8n 自动化编排。</li>
+                <li>部署 OpenClaw、Hermes，接触本地 AI 工具运行环境。</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <section class="mode-panel" data-panel="o2o" aria-label="O2O 个人简历">
+        <div class="hero">
+          <div>
+            <div class="eyebrow">O2O resume</div>
+            <h1><span class="line">即时零售与</span><span class="line">O2O 增长运营</span></h1>
+            <p class="hero-copy">
+              10 年互联网与零售运营经验，覆盖平台运营、KA 商家增长、品类经营、品牌客户、门店协同和线上线下一体化经营。
+            </p>
+            <div class="hero-actions">
+              <a class="button primary" href="resume.pdf">下载简历 PDF</a>
+              <a class="button" href="#o2o-experience">查看经历</a>
+            </div>
+          </div>
+
+          <aside class="resume-identity">
+            <div class="portrait-wrap">
+              <img src="profile.jpg" alt="马修照片" />
+            </div>
+            <div class="portrait-label">
+              <strong>马修</strong>
+              <span>即时零售 / O2O / 品类经营 / KA 商家运营</span>
+              <span>10 年互联网与零售运营经验</span>
+            </div>
+          </aside>
+        </div>
+
+        <section class="section">
+          <div class="metric-strip">
+            <div class="metric">
+              <strong>10年</strong>
+              <span>互联网与零售相关运营经验</span>
+            </div>
+            <div class="metric">
+              <strong>1亿+</strong>
+              <span>永辉淘宝闪购单月 O2O 大盘流水峰值</span>
+            </div>
+            <div class="metric">
+              <strong>904</strong>
+              <span>永辉门店协同运营规模</span>
+            </div>
+            <div class="metric">
+              <strong>1.5亿</strong>
+              <span>通用磨坊全年销售规模</span>
+            </div>
+          </div>
+        </section>
+
+        <section id="o2o-experience" class="section">
+          <div class="section-head">
+            <div>
+              <div class="eyebrow">experience</div>
+              <h2>业务经历</h2>
+            </div>
+            <p class="section-intro">
+              以下内容来自简历中的公开履历与结果数据，完整版本可下载 PDF 查看。
+            </p>
+          </div>
+
+          <div class="timeline">
+            <article class="timeline-item">
+              <div class="time">2025.11 - 2026.04<br />来伊份</div>
+              <div>
+                <h3>淘宝闪购负责人</h3>
+                <p>负责来伊份淘宝闪购业务，覆盖平台活动、门店协同、业务推进和经营复盘。</p>
+              </div>
+            </article>
+
+            <article class="timeline-item">
+              <div class="time">2024.07 - 2025.03<br />上海合印</div>
+              <div>
+                <h3>高级客户经理</h3>
+                <ul>
+                  <li>服务通用磨坊，全年销售 1.5 亿。</li>
+                  <li>ROI 从 4.8 提升至 5.1，同比增长 20%+。</li>
+                  <li>负责品牌客户经营、商务谈判、创新项目和运营 SOP。</li>
+                </ul>
+              </div>
+            </article>
+
+            <article class="timeline-item">
+              <div class="time">2023.03 - 2024.03<br />永辉</div>
+              <div>
+                <h3>淘宝闪购负责人</h3>
+                <ul>
+                  <li>单月 O2O 大盘流水 1 亿+。</li>
+                  <li>协同 904 家门店，年度同比增长 30%+。</li>
+                  <li>负责 O2O 活动、品牌合作、门店协同、ROI 和毛利管理。</li>
+                </ul>
+              </div>
+            </article>
+
+            <article class="timeline-item">
+              <div class="time">2021.05 - 2023.02<br />家乐福</div>
+              <div>
+                <h3>品类运营 & 市场</h3>
+                <ul>
+                  <li>品牌全年大盘流水 1.2 亿。</li>
+                  <li>覆盖 B2C、O2O 与线下全盘运营。</li>
+                  <li>负责品牌运营、市场活动、品类经营和多渠道协同。</li>
+                </ul>
+              </div>
+            </article>
+
+            <article class="timeline-item">
+              <div class="time">2018.03 - 2020.10<br />淘宝闪购</div>
+              <div>
+                <h3>KA 商家运营</h3>
+                <ul>
+                  <li>3C 行业月增长 100%。</li>
+                  <li>名创 1400 家店连续 6 个月环比增长 10%。</li>
+                  <li>单月流水从 240 万提升至 370 万。</li>
+                </ul>
+              </div>
+            </article>
+
+            <article class="timeline-item">
+              <div class="time">2015.07 - 2017.11<br />美团外卖</div>
+              <div>
+                <h3>商户运营</h3>
+                <p>负责商户运营、平台活动、商家沟通和基础经营动作。</p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="split">
+            <div>
+              <div class="eyebrow">strength</div>
+              <h2>核心能力</h2>
+            </div>
+            <div class="grid">
+              <div class="card">
+                <h3>平台与商家增长</h3>
+                <p>熟悉平台活动节奏、商家经营动作、品牌客户需求和线上线下协同。</p>
+              </div>
+              <div class="card">
+                <h3>经营复盘与指标管理</h3>
+                <p>围绕 GMV、ROI、毛利、门店履约、活动节奏和品类结构做推进与复盘。</p>
+              </div>
+              <div class="card">
+                <h3>跨团队推进</h3>
+                <p>经历过平台、品牌、门店、市场和商务多方协同，能把目标拆到具体执行动作。</p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <section id="contact" class="section">
+        <div class="contact-panel">
+          <div class="eyebrow">contact</div>
+          <h2>联系方式：15221434957</h2>
+          <p>
+            AI 模式展示项目和材料，O2O 模式展示完整业务履历。
+          </p>
+          <div class="hero-actions">
+            <a class="button primary" href="resume.pdf">下载简历 PDF</a>
+            <a class="button" href="assets/desensitized-showcase.pptx">下载 PPT 脱敏样稿</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>Matthew Portfolio · AI Practice / O2O Resume</span>
+    </footer>
+  </div>
+
+  <script>
+    (() => {
+      const body = document.body;
+      const toggle = document.querySelector("[data-mode-toggle]");
+      const label = document.querySelector("[data-mode-label]");
+      const canvas = document.getElementById("pixel-field");
+      const ctx = canvas.getContext("2d");
+      const state = { particles: [], width: 0, height: 0, mode: body.dataset.mode || "ai" };
+
+      const setMode = (mode) => {
+        state.mode = mode;
+        body.dataset.mode = mode;
+        label.textContent = mode === "ai" ? "AI" : "O2O";
+        toggle.setAttribute("aria-pressed", mode === "o2o" ? "true" : "false");
+      };
+
+      toggle.addEventListener("click", () => {
+        setMode(state.mode === "ai" ? "o2o" : "ai");
+      });
+
+      const resize = () => {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        state.width = window.innerWidth;
+        state.height = window.innerHeight;
+        canvas.width = Math.floor(state.width * dpr);
+        canvas.height = Math.floor(state.height * dpr);
+        canvas.style.width = `${state.width}px`;
+        canvas.style.height = `${state.height}px`;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const tones = ["23, 33, 31", "18, 96, 84", "201, 79, 49", "255, 196, 0"];
+        const count = Math.floor((state.width * state.height) / 15500);
+        state.particles = Array.from({ length: count }, () => ({
+          x: Math.random() * state.width,
+          y: Math.random() * state.height,
+          size: 4 + Math.random() * 8,
+          speed: 0.18 + Math.random() * 0.42,
+          drift: -0.18 + Math.random() * 0.36,
+          alpha: 0.18 + Math.random() * 0.42,
+          tone: tones[Math.floor(Math.random() * tones.length)]
+        }));
+      };
+
+      const draw = () => {
+        ctx.clearRect(0, 0, state.width, state.height);
+        const dark = state.mode === "o2o";
+        for (const p of state.particles) {
+          p.y += p.speed;
+          p.x += p.drift;
+          if (p.y > state.height + 20) p.y = -20;
+          if (p.x < -20) p.x = state.width + 20;
+          if (p.x > state.width + 20) p.x = -20;
+
+          ctx.fillStyle = dark
+            ? `rgba(255, 204, 0, ${p.alpha})`
+            : `rgba(${p.tone}, ${p.alpha * 0.34})`;
+          ctx.fillRect(p.x, p.y, p.size, p.size);
+        }
+        requestAnimationFrame(draw);
+      };
+
+      window.addEventListener("resize", resize);
+      resize();
+      draw();
+    })();
+  </script>
+</body>
+</html>

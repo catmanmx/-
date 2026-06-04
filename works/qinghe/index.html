@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>青合文化 | 文化コンテンツ企画制作</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="./particles.js" defer></script>
+  </head>
+  <body>
+    <canvas id="cursor-particles" aria-hidden="true"></canvas>
+
+    <div class="site">
+      <header class="header">
+        <a class="brand" href="#top" aria-label="青合文化 ホーム">
+          <span class="brand__mark" aria-hidden="true"></span>
+          <span class="brand__text">
+            <strong>青合文化</strong>
+            <small>文化企画スタジオ</small>
+          </span>
+        </a>
+
+        <nav class="nav" aria-label="主要ナビゲーション">
+          <a href="#about">会社概要</a>
+          <a href="#services">事業領域</a>
+          <a href="#works">実績イメージ</a>
+          <a href="#process">進行体制</a>
+        </nav>
+
+        <a class="header__button" href="#contact">相談する</a>
+      </header>
+
+      <main id="top">
+        <section class="hero" aria-labelledby="hero-title">
+          <div class="hero__copy">
+            <p class="kicker">企画・出版・制作</p>
+            <h1 id="hero-title">文化を企画し、国境を越えて届ける。</h1>
+            <p>
+              青合文化は、健康、漢方、国際文化、IP運営、映像制作を軸に、出版、
+              文化教室、交流イベント、映像IPの制作と流通を行う文化事業会社です。
+            </p>
+            <div class="hero__actions">
+              <a class="button button--primary" href="#services">事業を見る</a>
+              <a class="button button--ghost" href="#contact">問い合わせ</a>
+            </div>
+          </div>
+
+          <div class="hero__media" aria-label="文化イベントの写真">
+            <img
+              src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=1600&q=82"
+              alt="交流イベントの会場イメージ"
+            />
+          </div>
+
+          <div class="hero__side">
+            <span>文化</span>
+            <span>映像</span>
+            <span>交流</span>
+          </div>
+
+          <div class="hero__numbers" aria-label="事業指標">
+            <article>
+              <strong>15+</strong>
+              <span>出版・映像企画</span>
+            </article>
+            <article>
+              <strong>3</strong>
+              <span>連携エリア</span>
+            </article>
+          </div>
+        </section>
+
+        <section class="feature-rail" aria-label="主要素材プレビュー">
+          <article class="rail-card">
+            <img
+              src="https://images.unsplash.com/photo-1526243741027-444d633d7365?auto=format&fit=crop&w=760&q=82"
+              alt="書店と出版物のイメージ"
+            />
+            <div>
+              <span>出版</span>
+              <strong>書籍出版</strong>
+            </div>
+          </article>
+          <article class="rail-card">
+            <img
+              src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=760&q=82"
+              alt="制作現場のイメージ"
+            />
+            <div>
+              <span>制作</span>
+              <strong>商品開発</strong>
+            </div>
+          </article>
+          <article class="rail-card">
+            <img
+              src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=760&q=82"
+              alt="イベント会場のイメージ"
+            />
+            <div>
+              <span>交流</span>
+              <strong>交流活動</strong>
+            </div>
+          </article>
+          <article class="rail-card">
+            <img
+              src="https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=760&q=82"
+              alt="映像制作現場のイメージ"
+            />
+            <div>
+              <span>映像</span>
+              <strong>映像制作</strong>
+            </div>
+          </article>
+        </section>
+
+        <section class="services" id="services" aria-labelledby="services-title">
+          <div class="section-head">
+            <p class="section-no">02.</p>
+            <h2 id="services-title">事業領域</h2>
+            <p>出版、交流、映像、企画支援を一つの流れとして設計します。</p>
+          </div>
+
+          <div class="service-grid">
+            <article class="service-card">
+              <img
+                src="https://images.unsplash.com/photo-1519682337058-a94d519337bc?auto=format&fit=crop&w=900&q=82"
+                alt="書籍と出版物のイメージ"
+              />
+              <div>
+                <span>出版</span>
+                <h3>書籍・DVD出版</h3>
+                <p>書籍、雑誌、教育DVD、講座映像などを、企画から媒体展開まで整理します。</p>
+              </div>
+            </article>
+
+            <article class="service-card">
+              <img
+                src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=900&q=82"
+                alt="国際交流イベントのイメージ"
+              />
+              <div>
+                <span>交流</span>
+                <h3>国際交流イベント</h3>
+                <p>講演、文化交流会、企業交流、日中米の連携イベントを企画・運営します。</p>
+              </div>
+            </article>
+
+            <article class="service-card">
+              <img
+                src="https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=900&q=82"
+                alt="映像制作現場のイメージ"
+              />
+              <div>
+                <span>映像・IP</span>
+                <h3>映像制作・配給</h3>
+                <p>短編、ドラマ、漫画、映画IPの制作支援、権利整理、配給導線を設計します。</p>
+              </div>
+            </article>
+
+            <article class="service-card service-card--accent">
+              <img
+                src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=900&q=82"
+                alt="企画会議のイメージ"
+              />
+              <div>
+                <span>企画支援</span>
+                <h3>翻訳・企画支援</h3>
+                <p>海外向けの企画書、資料、翻訳、制作進行、提携先との調整を支援します。</p>
+              </div>
+            </article>
+          </div>
+
+          <div class="material-strip" aria-label="素材展示イメージ">
+            <article class="material-card material-card--wide">
+              <img
+                src="https://images.unsplash.com/photo-1495020689067-958852a7765e?auto=format&fit=crop&w=900&q=82"
+                alt="出版物素材"
+              />
+              <span>書影 / 装丁</span>
+            </article>
+            <article class="material-card">
+              <img
+                src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=700&q=82"
+                alt="講演会素材"
+              />
+              <span>講演会</span>
+            </article>
+            <article class="material-card">
+              <img
+                src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=700&q=82"
+                alt="オンライン配信素材"
+              />
+              <span>配信</span>
+            </article>
+            <article class="material-card material-card--orange">
+              <img
+                src="https://images.unsplash.com/photo-1531058020387-3be344556be6?auto=format&fit=crop&w=700&q=82"
+                alt="イベント会場素材"
+              />
+              <span>イベント</span>
+            </article>
+          </div>
+        </section>
+
+        <section class="intro" id="about" aria-labelledby="about-title">
+          <div>
+            <p class="section-no">03.</p>
+            <h2 id="about-title">健康で、楽しく、役に立つ文化体験をつくる。</h2>
+          </div>
+          <p>
+            書籍・DVDの出版、文化教室の運営、国際交流イベントの企画、映像IPの制作と配給を通じて、
+            必要とする人に文化コンテンツを届けます。写真や実績素材は、正式素材が揃い次第差し替えます。
+          </p>
+        </section>
+
+        <section class="works" id="works" aria-labelledby="works-title">
+          <div class="works__title">
+            <p class="section-no">04.</p>
+            <h2 id="works-title">実績イメージ</h2>
+            <p>正式な写真、書影、映像素材が入るまでの仮ビジュアルです。</p>
+          </div>
+
+          <div class="work-board">
+            <article class="work-feature">
+              <img
+                src="https://images.unsplash.com/photo-1495020689067-958852a7765e?auto=format&fit=crop&w=1400&q=82"
+                alt="出版物の撮影イメージ"
+              />
+              <div>
+                <span>書籍・DVD</span>
+                <h3>出版物とメディア資料</h3>
+                <p>表紙、帯、誌面、DVDパッケージ、講座映像のビジュアルを配置します。</p>
+              </div>
+            </article>
+
+            <div class="work-list">
+              <article>
+                <img
+                  src="https://images.unsplash.com/photo-1528605248644-14dd04022da1?auto=format&fit=crop&w=520&q=82"
+                  alt="文化交流会のイメージ"
+                />
+                <div>
+                  <span>交流</span>
+                  <strong>文化交流会</strong>
+                  <small>会場写真・登壇者・参加者の記録</small>
+                </div>
+              </article>
+              <article>
+                <img
+                  src="https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=520&q=82"
+                  alt="短編映像素材のイメージ"
+                />
+                <div>
+                  <span>映像</span>
+                  <strong>短編映像素材</strong>
+                  <small>ポスター・スチール・予告映像</small>
+                </div>
+              </article>
+              <article>
+                <img
+                  src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=520&q=82"
+                  alt="企画資料のイメージ"
+                />
+                <div>
+                  <span>IP</span>
+                  <strong>権利資料</strong>
+                  <small>企画書・版権資料・提案資料</small>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <div class="work-collage" aria-label="追加素材の写真配置">
+            <figure class="photo-tile photo-tile--tall">
+              <img
+                src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=900&q=82"
+                alt="書籍棚のイメージ"
+              />
+              <figcaption>書籍</figcaption>
+            </figure>
+            <figure class="photo-tile">
+              <img
+                src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=900&q=82"
+                alt="企画会議のイメージ"
+              />
+              <figcaption>企画</figcaption>
+            </figure>
+            <figure class="photo-tile photo-tile--wide">
+              <img
+                src="https://images.unsplash.com/photo-1505373877841-8d25f7d46678?auto=format&fit=crop&w=1100&q=82"
+                alt="イベント会場のイメージ"
+              />
+              <figcaption>会場</figcaption>
+            </figure>
+            <figure class="photo-tile">
+              <img
+                src="https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=900&q=82"
+                alt="映像制作のイメージ"
+              />
+              <figcaption>映像</figcaption>
+            </figure>
+            <figure class="photo-tile">
+              <img
+                src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=900&q=82"
+                alt="交流活動のイメージ"
+              />
+              <figcaption>交流</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <div class="ticker" aria-hidden="true">
+          <span>文化企画</span>
+          <span>出版制作</span>
+          <span>国際交流</span>
+          <span>映像IP</span>
+          <span>翻訳支援</span>
+          <span>配給連携</span>
+        </div>
+
+        <section class="process" id="process" aria-labelledby="process-title">
+          <div class="process__intro">
+            <p class="section-no">05.</p>
+            <h2 id="process-title">企画から公開までの進行体制</h2>
+            <p>
+              参考サイトのように余白を大きく取り、濃い黒ではなく、背景より少し深いウォームグレーで
+              落ち着いた層を作っています。
+            </p>
+          </div>
+
+          <div class="process-grid">
+            <article>
+              <span>01</span>
+              <h3>要件整理</h3>
+              <p>目的、対象者、媒体、地域、必要素材を確認します。</p>
+            </article>
+            <article>
+              <span>02</span>
+              <h3>企画制作</h3>
+              <p>文案、構成、写真、映像、翻訳、提案資料を組み立てます。</p>
+            </article>
+            <article>
+              <span>03</span>
+              <h3>制作進行</h3>
+              <p>出版、イベント、映像制作の進行を管理します。</p>
+            </article>
+            <article>
+              <span>04</span>
+              <h3>発信・流通</h3>
+              <p>公開、配給、告知、権利流通、商談導線につなげます。</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="regions" aria-labelledby="regions-title">
+          <div>
+            <p class="section-no">06.</p>
+            <h2 id="regions-title">連携地域と協力領域</h2>
+          </div>
+          <div class="regions__content">
+            <div class="region-line">
+              <span>連携地域</span>
+              <strong>日本</strong>
+              <strong>中国</strong>
+              <strong>米国</strong>
+            </div>
+            <div class="tag-cloud" aria-label="協力領域">
+              <span>文化機関</span>
+              <span>出版機構</span>
+              <span>イベント運営</span>
+              <span>市場提携</span>
+              <span>映像会社</span>
+              <span>IP流通</span>
+              <span>翻訳制作</span>
+              <span>商品開発</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="news" aria-labelledby="news-title">
+          <div class="section-head">
+            <p class="section-no">07.</p>
+            <h2 id="news-title">更新情報</h2>
+            <p>正式公開後は、イベント告知、出版情報、映像IPの更新を掲載します。</p>
+          </div>
+          <div class="news-grid">
+            <article>
+              <img
+                src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=82"
+                alt="屋外イベントのイメージ"
+              />
+              <span>交流</span>
+              <h3>交流イベントの告知枠</h3>
+            </article>
+            <article>
+              <img
+                src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=900&q=82"
+                alt="書籍棚のイメージ"
+              />
+              <span>出版</span>
+              <h3>新刊・DVD情報の掲載枠</h3>
+            </article>
+            <article>
+              <img
+                src="https://images.unsplash.com/photo-1535016120720-40c646be5580?auto=format&fit=crop&w=900&q=82"
+                alt="映像上映のイメージ"
+              />
+              <span>映像</span>
+              <h3>映像IPの進行ニュース</h3>
+            </article>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer" id="contact">
+        <div class="footer__brand">
+          <span class="brand__mark brand__mark--large" aria-hidden="true"></span>
+          <p>文化企画スタジオ</p>
+          <strong>青合文化</strong>
+        </div>
+        <div class="footer__contact">
+          <span>お問い合わせ</span>
+          <p>メール、電話、問い合わせフォームをここに配置します。</p>
+          <a href="mailto:info@example.com">info@example.com</a>
+        </div>
+        <nav class="footer__nav" aria-label="フッターナビゲーション">
+          <a href="#about">会社概要</a>
+          <a href="#services">事業領域</a>
+          <a href="#works">実績イメージ</a>
+          <a href="#contact">お問い合わせ</a>
+        </nav>
+      </footer>
+    </div>
+  </body>
+</html>
