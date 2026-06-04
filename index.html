@@ -1101,6 +1101,54 @@
       filter: saturate(1) contrast(1.02) brightness(1.03);
     }
 
+    .miniapp-card {
+      grid-template-columns: minmax(0, 1fr) minmax(92px, 0.38fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    .miniapp-card .work-top,
+    .miniapp-card .work-bottom {
+      grid-column: 1 / -1;
+    }
+
+    .miniapp-copy {
+      position: relative;
+      z-index: 1;
+    }
+
+    .miniapp-card h3 {
+      margin-top: 0;
+    }
+
+    .phone-shot {
+      position: relative;
+      z-index: 1;
+      align-self: stretch;
+      overflow: hidden;
+      min-height: 210px;
+      border: 1px solid rgba(23, 33, 31, 0.18);
+      border-radius: 18px;
+      background: #f45b43;
+      box-shadow: 0 18px 32px rgba(201, 79, 49, 0.18);
+    }
+
+    .phone-shot img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      filter: saturate(1.05) contrast(1.02);
+    }
+
+    body[data-mode="ai"] .miniapp-card {
+      background:
+        radial-gradient(circle at 82% 12%, rgba(201, 79, 49, 0.18), transparent 34%),
+        linear-gradient(180deg, rgba(255, 250, 240, 0.92), rgba(247, 235, 213, 0.78)),
+        #fff4df;
+    }
+
     body[data-mode="ai"] .project-mosaic .work-card:nth-child(1) {
       background:
         linear-gradient(180deg, rgba(255, 250, 240, 0.9), rgba(247, 235, 213, 0.78)),
@@ -1161,6 +1209,11 @@
     }
 
     .project-mosaic .work-card:nth-child(10) {
+      grid-column: span 4;
+      min-height: 270px;
+    }
+
+    .project-mosaic .work-card:nth-child(11) {
       grid-column: span 4;
       min-height: 270px;
     }
@@ -1407,6 +1460,7 @@
               <p>可打开的作品放链接，本地部署和学习中项目用清晰说明展示。</p>
               <div class="tag-row">
                 <span class="tag">HTML / CSS / JS</span>
+                <span class="tag">微信小程序</span>
                 <span class="tag">小红书工作流</span>
                 <span class="tag">个人 Wiki</span>
                 <span class="tag">RAG / 微调</span>
@@ -1475,10 +1529,28 @@
               </div>
             </article>
 
+            <article class="work-card miniapp-card">
+              <div class="work-top">
+                <span class="work-type">Mini Program</span>
+                <span class="work-index">04</span>
+              </div>
+              <div class="miniapp-copy">
+                <h3>番茄闹钟生活小助手</h3>
+                <p>微信小程序产品，围绕番茄专注、时长选择、全屏专注和专注统计做轻量化体验。</p>
+              </div>
+              <div class="phone-shot">
+                <img src="assets/pomodoro-miniapp.jpg" alt="番茄闹钟生活小助手微信小程序界面" />
+              </div>
+              <div class="work-bottom">
+                <span>微信小程序 / 可搜索</span>
+                <span class="work-link">番茄闹钟生活小助手</span>
+              </div>
+            </article>
+
             <article class="work-card">
               <div class="work-top">
                 <span class="work-type">Automation</span>
-                <span class="work-index">04</span>
+                <span class="work-index">05</span>
               </div>
               <div>
                 <h3>小红书自动化工作流</h3>
@@ -1493,7 +1565,7 @@
             <article class="work-card">
               <div class="work-top">
                 <span class="work-type">Knowledge</span>
-                <span class="work-index">05</span>
+                <span class="work-index">06</span>
               </div>
               <div>
                 <h3>个人 Wiki 与建脑网</h3>
@@ -1508,7 +1580,7 @@
             <article class="work-card">
               <div class="work-top">
                 <span class="work-type">Desktop</span>
-                <span class="work-index">06</span>
+                <span class="work-index">07</span>
               </div>
               <div>
                 <h3>桌面宠物项目</h3>
@@ -1523,7 +1595,7 @@
             <article class="work-card">
               <div class="work-top">
                 <span class="work-type">Deploy</span>
-                <span class="work-index">07</span>
+                <span class="work-index">08</span>
               </div>
               <div>
                 <h3>OpenClaw / Hermes 本地部署</h3>
@@ -1538,7 +1610,7 @@
             <article class="work-card">
               <div class="work-top">
                 <span class="work-type">GitHub</span>
-                <span class="work-index">08</span>
+                <span class="work-index">09</span>
               </div>
               <div>
                 <h3>GitHub 项目整理与发布</h3>
@@ -1558,7 +1630,7 @@
             <article class="work-card">
               <div class="work-top">
                 <span class="work-type">Learning</span>
-                <span class="work-index">09</span>
+                <span class="work-index">10</span>
               </div>
               <div>
                 <h3>RAG、大模型微调、n8n</h3>
@@ -1573,7 +1645,7 @@
             <a class="work-card" href="https://www.bilibili.com/video/BV17nsPzQE71/?spm_id_from=333.1391.0.0&amp;p=10" target="_blank" rel="noreferrer">
               <div class="work-top">
                 <span class="work-type">Course</span>
-                <span class="work-index">10</span>
+                <span class="work-index">11</span>
               </div>
               <div>
                 <h3>吴恩达 AI 课程学习</h3>
@@ -1611,8 +1683,8 @@
               <h3>内容与运营工作流</h3>
               <ul>
                 <li>小红书从材料生成、文案撰写到发布动作的自动化流程。</li>
+                <li>番茄闹钟生活小助手微信小程序，覆盖专注计时、时长选择和统计入口。</li>
                 <li>短视频脚本、图片、配音和页面展示的内容生产经验。</li>
-                <li>把展示内容整理成网页和 PPT 两种面试材料。</li>
               </ul>
             </div>
             <div class="card">
